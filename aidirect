@@ -1,0 +1,70 @@
+# =========================================
+# AI Direct (Domestic Chinese AI Models)
+# Strategy: DIRECT
+# 格式: Shadowrocket 规则集，不含策略名。策略由配置里的 RULE-SET 指定。
+#
+# 说明：
+# - 仅收录中国大陆可直连的国产大模型官网、App 与 API 域名。
+# - 海外版站点（如 coze.com、minimax.io、hailuoai.video、z.ai、
+#   siliconflow.com、trae.ai 等）不放入本列表，按需走代理或默认分流。
+# - 在 greatgoose.conf 中置于 AI (PROXY) 与 Global 之前，确保优先直连。
+# =========================================
+
+# ---- DeepSeek（深度求索） ----
+DOMAIN-SUFFIX,deepseek.com
+
+# ---- Kimi / 月之暗面（Moonshot） ----
+DOMAIN-SUFFIX,kimi.com
+DOMAIN-SUFFIX,kimi.ai
+DOMAIN-SUFFIX,moonshot.cn
+
+# ---- 阿里千问 / 通义 / 百炼（Qwen） ----
+DOMAIN-SUFFIX,qianwen.com
+DOMAIN-SUFFIX,qianwenai.com
+DOMAIN-SUFFIX,tongyi.com
+DOMAIN-SUFFIX,qwen.ai
+DOMAIN-SUFFIX,qwenlm.ai
+DOMAIN-SUFFIX,tongyi.aliyun.com
+DOMAIN-SUFFIX,dashscope.aliyuncs.com
+
+# ---- 字节豆包 / 扣子国内版 / 火山方舟 / 即梦 ----
+DOMAIN-SUFFIX,doubao.com
+DOMAIN-SUFFIX,coze.cn
+DOMAIN-SUFFIX,volces.com
+DOMAIN-SUFFIX,volcengine.com
+DOMAIN-SUFFIX,jimeng.jianying.com
+
+# ---- 智谱清言 / BigModel（GLM） ----
+DOMAIN-SUFFIX,zhipuai.cn
+DOMAIN-SUFFIX,bigmodel.cn
+DOMAIN-SUFFIX,chatglm.cn
+
+# ---- MiniMax / 海螺 AI（国内版） ----
+DOMAIN-SUFFIX,minimaxi.com
+DOMAIN-SUFFIX,hailuoai.com
+
+# ---- 腾讯元宝 / 混元 ----
+DOMAIN-SUFFIX,yuanbao.tencent.com
+DOMAIN-SUFFIX,hunyuan.tencent.com
+
+# ---- 百度文心一言 / 千帆 ----
+DOMAIN-SUFFIX,yiyan.baidu.com
+DOMAIN-SUFFIX,qianfan.baidubce.com
+
+# ---- 讯飞星火 ----
+DOMAIN-SUFFIX,xinghuo.xfyun.cn
+
+# ---- 阶跃星辰（StepFun / 跃问） ----
+DOMAIN-SUFFIX,stepfun.com
+DOMAIN-SUFFIX,yuewen.cn
+
+# ---- 硅基流动（国内版） ----
+DOMAIN-SUFFIX,siliconflow.cn
+
+# ---- 其他国产主流 AI ----
+DOMAIN-SUFFIX,baichuan-ai.com
+DOMAIN-SUFFIX,lingyiwanwu.com
+DOMAIN-SUFFIX,metaso.cn
+DOMAIN-SUFFIX,tiangong.cn
+DOMAIN-SUFFIX,sensetime.com
+DOMAIN-SUFFIX,klingai.kuaishou.com
