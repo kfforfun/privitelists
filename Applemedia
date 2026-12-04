@@ -1,85 +1,42 @@
 # =========================================
-# 4. Apple Store & Media
+# 4. Apple Store & Media (All Non-Direct Apple Traffic)
 # Strategy: PROXY
+#
+# 说明：
+# - 规则集中 apple.com / icloud.com / cdn-apple.com 已无损覆盖其全部子域
+#   （含 itunes.apple.com、ls.apple.com、ocsp/crl.apple.com、mask.icloud.com、
+#   guzzoni/smoot.apple.com 等，已在 greatgoose.conf 中置于 appledirect/applepush 之后）
+# - 已移除非 Apple 自有的 DigiCert OCSP/CRL 域名，避免影响国内证书校验
 # =========================================
 
-# --- Podcast Optimization ---
-DOMAIN,bookkeeper.itunes.apple.com
-DOMAIN,amp-api.podcasts.apple.com
-DOMAIN-SUFFIX,news-assets.apple.com
-
-#  App Store & 媒体服务 (美区商店)
-DOMAIN-SUFFIX,itunes.apple.com
-DOMAIN-SUFFIX,apps.apple.com
+# --- App Store & 媒体服务 ---
 DOMAIN-SUFFIX,mzstatic.com
-DOMAIN-SUFFIX,music.apple.com
-DOMAIN-SUFFIX,tv.apple.com
-DOMAIN-SUFFIX,books.apple.com
-DOMAIN-SUFFIX,podcasts.apple.com
-DOMAIN-SUFFIX,audiobooks.apple.com
-DOMAIN-SUFFIX,arcade.apple.com
-DOMAIN-SUFFIX,fitness.apple.com
-DOMAIN-SUFFIX,news.apple.com
 DOMAIN-SUFFIX,apple.news
 DOMAIN-SUFFIX,itunes.com
-
-# --- Apple ID / 地区判定 ---
-DOMAIN,account.apple.com
-DOMAIN,idmsa.apple.com
-DOMAIN,gsa.apple.com
-DOMAIN,appleid.cdn-apple.com
-DOMAIN,static.ips.apple.com
 
 # --- iCloud ---
 DOMAIN-SUFFIX,icloud.com
 DOMAIN-SUFFIX,icloud.com.cn
 DOMAIN-SUFFIX,icloud-content.com
-DOMAIN-SUFFIX,icloud.apple.com
 DOMAIN-SUFFIX,apple-cloudkit.com
 DOMAIN-SUFFIX,apple-livephotoskit.com
 DOMAIN-SUFFIX,apzones.com
-DOMAIN-SUFFIX,gc.apple.com
 DOMAIN-SUFFIX,me.com
-DOMAIN,metrics.icloud.com
-DOMAIN,probe.icloud.com
-DOMAIN,pong.icloud.com
-DOMAIN,mask.icloud.com
-DOMAIN,mask-h2.icloud.com
-DOMAIN,mask-api.icloud.com
-DOMAIN,apple-native-relay.apple.com
 
-# --- 证书、更新、天气、地图、基础设施 ---
-DOMAIN,ocsp.apple.com
-DOMAIN,ocsp2.apple.com
-DOMAIN,crl.apple.com
-DOMAIN,certs.apple.com
-DOMAIN,valid.apple.com
-DOMAIN,ocsp.digicert.cn
-DOMAIN,ocsp.digicert.com
-DOMAIN,crl3.digicert.com
-DOMAIN,crl4.digicert.com
-# ls.apple.com 必须走代理：直连会让 Apple 看到国内 IP，ChatGPT extension 提示不支持所在地区
-DOMAIN-SUFFIX,ls.apple.com
+# --- 基础设施 / CDN / 安全浏览 ---
 DOMAIN-SUFFIX,cdn-apple.com
 DOMAIN-SUFFIX,apple-dns.net
 DOMAIN,token.safebrowsing.apple
 DOMAIN,app-site-association.networking.apple
 DOMAIN-SUFFIX,apple.com.cn
-DOMAIN,iosapps.itunes.apple.com
-DOMAIN,osxapps.itunes.apple.com
-DOMAIN,iphonesubmissions.apple.com
-DOMAIN,idv-prod1.apple.com
 
-# --- Siri AI / Apple Intelligence ---
+# --- Siri AI / Apple Intelligence（第三方中继） ---
 # 官方清单 2026-08-07: https://support.apple.com/en-us/101555
-DOMAIN,apple-relay.apple.com
 DOMAIN,apple-relay.fastly-edge.com
 DOMAIN,apple-relay.cloudflare.com
 DOMAIN,cp4.cloudflare.com
-DOMAIN,guzzoni.apple.com
-DOMAIN-SUFFIX,smoot.apple.com
 
-# --- Catch-all ---
+# --- Catch-all（覆盖全部 *.apple.com，含 ls.apple.com、App Store、Apple ID、OCSP、Siri） ---
 DOMAIN-SUFFIX,apple.com
 
 # --- Apple 自有 IP 段（官方防火墙段，仅处理直连 IP 的连接） ---

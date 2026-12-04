@@ -2,30 +2,14 @@
 # 9. Google Core & Identity
 # Strategy: 建议 PROXY（US 节点）
 #
-# 变更说明 2026-06-18：
-# - Account/Auth 区块从 DOMAIN 统一改为 DOMAIN-SUFFIX（覆盖子域名）
-# - 移除 blogspot.com（无需强制美国节点）
+# 说明：
+# - google.com / googleapis.com 已无损覆盖其全部子域（含 accounts/myaccount/
+#   mail/photos/drive/docs/calendar/meet/colab.research.google.com 以及
+#   oauth2/openidconnect/securetoken/identitytoolkit/maps/photos.googleapis.com 等）
 # =========================================
 
-# ---- Account & Auth ----
-DOMAIN-SUFFIX,accounts.google.com
-DOMAIN-SUFFIX,myaccount.google.com
-DOMAIN-SUFFIX,admin.google.com
-DOMAIN-SUFFIX,families.google.com
-DOMAIN-SUFFIX,passwords.google.com
-# 第三方登录关键
-DOMAIN-SUFFIX,oauth2.googleapis.com
-DOMAIN-SUFFIX,openidconnect.googleapis.com
-DOMAIN-SUFFIX,securetoken.googleapis.com
-DOMAIN-SUFFIX,identitytoolkit.googleapis.com
+# ---- Account & Mail ----
 DOMAIN-SUFFIX,gmail.com
-DOMAIN-SUFFIX,mail.google.com
-
-# ---- Location Services (Keep in US) ----
-DOMAIN-SUFFIX,mobilemaps-pa.googleapis.com
-DOMAIN-SUFFIX,semanticlocation-pa.googleapis.com
-DOMAIN-SUFFIX,contextaware-pa.googleapis.com
-DOMAIN-SUFFIX,people-pa.googleapis.com
 
 # ---- Media & Photos ----
 DOMAIN-SUFFIX,googlevideo.com
@@ -33,24 +17,16 @@ DOMAIN-SUFFIX,youtube.com
 DOMAIN-SUFFIX,ytimg.com
 DOMAIN-SUFFIX,youtu.be
 DOMAIN-SUFFIX,widevine.com
-DOMAIN-SUFFIX,photos.googleapis.com
-DOMAIN-SUFFIX,photoslibrary.googleapis.com
 DOMAIN-SUFFIX,googlephotos.com
 DOMAIN-SUFFIX,ggpht.com
-DOMAIN-SUFFIX,photos.google.com
 
 # ---- Dev & Cloud ----
-DOMAIN-SUFFIX,drive.google.com
-DOMAIN-SUFFIX,docs.google.com
-DOMAIN-SUFFIX,calendar.google.com
-DOMAIN-SUFFIX,meet.google.com
 DOMAIN-SUFFIX,firebaseio.com
-DOMAIN-SUFFIX,colab.research.google.com
 DOMAIN-SUFFIX,kaggle.com
 DOMAIN-SUFFIX,tensorflow.org
 DOMAIN-SUFFIX,appspot.com
 
-# ---- Catch-all ----
+# ---- Core & Catch-all ----
 DOMAIN-SUFFIX,recaptcha.net
 DOMAIN-SUFFIX,android.com
 DOMAIN-SUFFIX,gvt1.com

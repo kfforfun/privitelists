@@ -42,7 +42,6 @@ DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,claudeusercontent.com
-DOMAIN-SUFFIX,anthropic.cdn.cloudflare.net
 
 # ---- Perplexity ----
 # perplexity.ai 已覆盖 api / labs / r2cdn
