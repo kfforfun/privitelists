@@ -7,7 +7,8 @@
 # - 新增 Meta Muse：muse.ai、ai.meta.com、developer.meta.com
 #   meta.ai 已覆盖 api.meta.ai、dev.meta.ai、research.meta.ai
 # - 新增 claude.com，覆盖 platform.claude.com
-# - 新增 Mistral、Groq（不是 Grok）、OpenRouter、DeepSeek、Cursor、Windsurf
+# - 新增 Mistral、Groq（不是 Grok）、OpenRouter、Cursor、Windsurf
+# - DeepSeek 及其他国产大模型已移至 aidirect（DIRECT），本文件仅保留海外 AI 服务
 # - 删除已被父域覆盖的 Perplexity 子域、individual.githubcopilot.com
 # - 默认关闭过宽规则：Discord 全站、quora.com、bingapis.com、servd.host、host.livekit.cloud
 # - Grok 的 x.ai / grok.com 在 twitter 规则集里也有，命中哪一组取决于配置顺序
@@ -68,10 +69,6 @@ DOMAIN-SUFFIX,groq.com
 
 # ---- OpenRouter ----
 DOMAIN-SUFFIX,openrouter.ai
-
-# ---- DeepSeek ----
-# 大陆通常可直连。若 US 代理更慢，把这组移出本文件
-DOMAIN-SUFFIX,deepseek.com
 
 # ---- Cursor ----
 DOMAIN-SUFFIX,cursor.com

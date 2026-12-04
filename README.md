@@ -13,7 +13,8 @@
 | `BBC` | 自定义规则集 | BBC iPlayer & Sounds 域名、Akamai 通配符与 AS2818 IP 段（`英国节点`） |
 | `Gemini` | 自定义规则集 | Google Gemini / AI Studio / NotebookLM 及相关 API（`PROXY`） |
 | `google-full` | 自定义规则集 | Google 核心域、认证、媒体与云服务（`PROXY`） |
-| `AI` | 自定义规则集 | OpenAI、Anthropic、Perplexity、xAI、Meta AI、Mistral、Groq、OpenRouter、DeepSeek、Cursor、Windsurf、Copilot、Midjourney 等（`PROXY`） |
+| `aidirect` | 自定义规则集 | 国产大模型直连：DeepSeek、Kimi、千问/通义、豆包/火山方舟、智谱、MiniMax、元宝、文心、星火、阶跃星辰、硅基流动等（`DIRECT`） |
+| `AI` | 自定义规则集 | 海外 AI 服务：OpenAI、Anthropic、Perplexity、xAI、Meta AI、Mistral、Groq、OpenRouter、Cursor、Windsurf、Copilot、Midjourney 等（`PROXY`） |
 | `Tiktok` | 自定义规则集 | TikTok Global、Lemon8、CapCut 及海外字节系域名（`TIKTOK`） |
 | `twitter` | 自定义规则集 | X / Twitter、xAI / Grok 域名与 AS13414 IP 段（`TWITTER`） |
 | `Rednote` | 自定义规则集 | 小红书 / RedNote 主站、CDN、短链与系统域名（`香港节点`） |
@@ -54,7 +55,7 @@
    - `Applemedia` → `PROXY`（含 `apple.com` / `icloud.com` / `cdn-apple.com` 兜底及 `17.0.0.0/8` 等自有 IP 段，保证 `ls.apple.com`、美区媒体与 Apple Intelligence 走代理）
 3. **专项服务分流**：
    - 媒体与地区服务：`BBC`（`英国节点`）、`Tiktok`（`TIKTOK`）、`twitter`（`TWITTER`）、`Rednote`（`香港节点`）、`Telegram`（`香港节点`）
-   - Google & AI：`Gemini` → `google-full` → `Google` / `YouTube` → `AI`（`PROXY`）
+   - Google & AI：`Gemini` → `google-full` → `Google` / `YouTube`（`PROXY`）；`aidirect`（国产大模型 `DIRECT`）→ `AI`（海外 AI `PROXY`）
    - 常用直连服务：`WeChat`、`SteamCN`（`DIRECT`）
    - 常用代理服务：`Microsoft`、`GitHub`、`Netflix`、`Disney`、`HBO`、`Spotify`、`Facebook`、`PayPal`、`Amazon`、`Sony`、`Nintendo`、`Epic`、`Steam`、`Game`（`PROXY`）
 4. **境外兜底（置于国内与 GEOIP 之前）**：SynlenceRule `Global` → `PROXY`，让常见境外域名在命中 `GEOIP,CN` 前直接走代理，减少未知域名触发本地 DNS 解析。
@@ -69,7 +70,7 @@
 
 ## 4. 规则集清单
 
-### 4.1 仓库自定义规则集（10 个）
+### 4.1 仓库自定义规则集（11 个）
 
 | 规则集 | 有效条数 | 绑定策略 | 说明 |
 | --- | ---: | --- | --- |
@@ -79,7 +80,8 @@
 | `BBC` | 12 | `英国节点` | BBC 主域、流媒体、`*-uk-live.akamaized.net` 通配符、`bbcfmt` 关键字及 AS2818 段 `212.58.224.0/19` |
 | `Gemini` | 7 | `PROXY` | Gemini Web UI、AI Studio、NotebookLM 与 Vertex / Generative Language API |
 | `google-full` | 21 | `PROXY` | Google 核心域与媒体/开发域名（已无损去除 22 条内部冗余子域） |
-| `AI` | 51 | `PROXY` | 主流海外 AI 服务与风控验证域 |
+| `aidirect` | 35 | `DIRECT` | DeepSeek、Kimi、千问/通义、豆包/火山方舟、智谱、MiniMax、元宝、文心、星火、阶跃星辰、硅基流动等国产大模型 |
+| `AI` | 50 | `PROXY` | 主流海外 AI 服务与风控验证域 |
 | `Tiktok` | 30 | `TIKTOK` | TikTok Global、Lemon8、CapCut 与海外字节系 API/CDN |
 | `twitter` | 27 | `TWITTER` | X / Twitter、xAI / Grok 及全部 7 条 AS13414 IP 段（均带 `no-resolve`） |
 | `Rednote` | 21 | `香港节点` | 小红书 / RedNote 主站、CDN、短链与底层系统域 |
