@@ -19,3 +19,8 @@ DOMAIN-SUFFIX,apple-pay.com
 DOMAIN,humb.apple.com
 DOMAIN,pos-device.apple.com
 DOMAIN,smp-device-content.apple.com
+
+# ==========================================
+# 门户检测（Captive Portal）
+# ==========================================
+DOMAIN,captive.apple.com

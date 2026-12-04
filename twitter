@@ -11,7 +11,6 @@ DOMAIN-SUFFIX,twitter.com
 DOMAIN-SUFFIX,t.co
 DOMAIN-SUFFIX,twimg.com
 DOMAIN-SUFFIX,twimg.co
-DOMAIN-SUFFIX,twimg.org
 DOMAIN-SUFFIX,twttr.com
 DOMAIN-SUFFIX,twttr.net
 DOMAIN-SUFFIX,twtrdns.net
@@ -22,17 +21,14 @@ DOMAIN-SUFFIX,grok.com
 
 # --- Services ---
 DOMAIN-SUFFIX,tweetdeck.com
-DOMAIN-SUFFIX,twitpic.com
 DOMAIN-SUFFIX,twitterstat.us
 DOMAIN-SUFFIX,twitter.jp
 DOMAIN-SUFFIX,twittercommunity.com
 DOMAIN-SUFFIX,twitterinc.com
-DOMAIN-SUFFIX,twitteroauth.com
 DOMAIN-SUFFIX,twitter.biz
 
 # --- Ads & Tracking ---
 DOMAIN-SUFFIX,ads-twitter.com
-DOMAIN-SUFFIX,tellapart.com
 DOMAIN-SUFFIX,cms-twdigitalassets.com
 
 # --- Video / Streaming ---

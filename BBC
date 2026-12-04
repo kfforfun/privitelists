@@ -14,23 +14,14 @@ DOMAIN-SUFFIX,bbc.net.uk
 DOMAIN-SUFFIX,bbcmedia.co.uk
 DOMAIN-SUFFIX,bbcpersian.com
 DOMAIN-SUFFIX,bbc.in
-DOMAIN-SUFFIX,bbcfmt.com
 DOMAIN-SUFFIX,bbctvapps.co.uk
 DOMAIN,bbcps.pdn.tritondigital.com
-DOMAIN,aod-pod-uk-live.akamaized.net
 
 # --- Content Delivery & Third-Party Integrations ---
-DOMAIN-SUFFIX,bbcfmt.hs.llnwd.net
-DOMAIN-SUFFIX,uk-live.akamaized.net
-DOMAIN-SUFFIX,vod-dash-uk-live.akamaized.net
-DOMAIN-SUFFIX,vod-hls-uk-live.akamaized.net
-DOMAIN-SUFFIX,vod-thumb-uk-live.akamaized.net
+DOMAIN-WILDCARD,*-uk-live.akamaized.net
 
 # --- Keywords ---
-DOMAIN-KEYWORD,uk-live
 DOMAIN-KEYWORD,bbcfmt
 
 # --- IP CIDR (BBC AS2818 verified) ---
 IP-CIDR,212.58.224.0/19,no-resolve
-IP-CIDR,89.202.208.0/21,no-resolve
-IP-CIDR,212.46.224.0/19,no-resolve
