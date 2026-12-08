@@ -56,7 +56,7 @@
 3. **专项服务分流**：
    - 媒体与地区服务：`BBC`（`英国节点`）、`Tiktok`（`TIKTOK`）、`twitter`（`TWITTER`）、`Rednote`（`香港节点`）、`Telegram`（`香港节点`）
    - Google & AI：`Gemini` → `google-full` → `Google` / `YouTube`（`PROXY`）；`aidirect`（国产大模型 `DIRECT`）→ `AI`（海外 AI `PROXY`）
-   - 常用直连服务：`WeChat`、`SteamCN`（`DIRECT`）
+   - 常用直连服务：`WeChat`、网易燕云十六声（`yuntiancloud.com` / `163.com` / `netease.com` / `163yun.com`）、`SteamCN`（`DIRECT`）
    - 常用代理服务：`Microsoft`、`GitHub`、`Netflix`、`Disney`、`HBO`、`Spotify`、`Facebook`、`PayPal`、`Amazon`、`Sony`、`Nintendo`、`Epic`、`Steam`、`Game`（`PROXY`）
 4. **境外兜底（置于国内与 GEOIP 之前）**：SynlenceRule `Global` → `PROXY`，让常见境外域名在命中 `GEOIP,CN` 前直接走代理，减少未知域名触发本地 DNS 解析。
 5. **国内直连（轻量化日更源）**：
