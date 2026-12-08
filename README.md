@@ -59,11 +59,13 @@
    - 常用直连服务：`WeChat`、网易燕云十六声（`yuntiancloud.com` / `163.com` / `netease.com` / `163yun.com`）、`SteamCN`（`DIRECT`）
    - 常用代理服务：`Microsoft`、`GitHub`、`Netflix`、`Disney`、`HBO`、`Spotify`、`Facebook`、`PayPal`、`Amazon`、`Sony`、`Nintendo`、`Epic`、`Steam`、`Game`（`PROXY`）
 4. **境外兜底（置于国内与 GEOIP 之前）**：SynlenceRule `Global` → `PROXY`，让常见境外域名在命中 `GEOIP,CN` 前直接走代理，减少未知域名触发本地 DNS 解析。
-5. **国内直连（轻量化日更源）**：
+5. **国内直连（轻量化日更源 + 高确定性境内后缀 + 日更中国 IPv4/IPv6）**：
    - `https://ruleset.skk.moe/List/non_ip/domestic.conf` → `DIRECT`
    - `https://ruleset.skk.moe/List/non_ip/domestic_cdn.conf` → `DIRECT`
-   - `DOMAIN-SUFFIX,cn,DIRECT`
-   - `GEOIP,CN,DIRECT`
+   - `DOMAIN-SUFFIX,gov.cn,DIRECT` / `DOMAIN-SUFFIX,edu.cn,DIRECT` / `DOMAIN-SUFFIX,ac.cn,DIRECT`（替代宽泛的 `DOMAIN-SUFFIX,cn`，避免误直连海外 `.cn`）
+   - `https://ruleset.skk.moe/List/ip/china_ip.conf`（日更中国 IPv4）→ `DIRECT`
+   - `https://ruleset.skk.moe/List/ip/china_ip_ipv6.conf`（日更中国 IPv6）→ `DIRECT`
+   - `GEOIP,CN,DIRECT`（内置 GeoIP 兜底）
 6. **最终兜底**：`FINAL,PROXY`。
 
 ---
@@ -86,15 +88,17 @@
 | `twitter` | 27 | `TWITTER` | X / Twitter、xAI / Grok 及全部 7 条 AS13414 IP 段（均带 `no-resolve`） |
 | `Rednote` | 21 | `香港节点` | 小红书 / RedNote 主站、CDN、短链与底层系统域 |
 
-### 4.2 外部规则集（24 个）
+### 4.2 外部规则集（26 个）
 
 - **SynlenceRule（22 个）**：`https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/<Name>/<Name>.list`
   - 直连（4）：`Lan`、`LocalLan`、`WeChat`、`SteamCN`
   - 节点组（1）：`Telegram`（`香港节点`）
   - 代理（17）：`Google`、`YouTube`、`Microsoft`、`GitHub`、`Netflix`、`Disney`、`HBO`、`Spotify`、`Facebook`、`PayPal`、`Amazon`、`Sony`、`Nintendo`、`Epic`、`Steam`、`Game`、`Global`
-- **Sukka's Ruleset（2 个，轻量化日更国内源）**：
+- **Sukka's Ruleset（4 个，轻量化日更国内源）**：
   - `https://ruleset.skk.moe/List/non_ip/domestic.conf`（`DIRECT`）
   - `https://ruleset.skk.moe/List/non_ip/domestic_cdn.conf`（`DIRECT`）
+  - `https://ruleset.skk.moe/List/ip/china_ip.conf`（`DIRECT`，中国 IPv4 CIDR）
+  - `https://ruleset.skk.moe/List/ip/china_ip_ipv6.conf`（`DIRECT`，中国 IPv6 CIDR）
 
 ---
 
