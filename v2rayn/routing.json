@@ -1,0 +1,454 @@
+[
+  {
+    "remarks": "阻断 QUIC (UDP 443)",
+    "outboundTag": "block",
+    "enabled": true,
+    "port": "443",
+    "network": "udp"
+  },
+  {
+    "remarks": "绕过局域网 IP",
+    "outboundTag": "direct",
+    "enabled": true,
+    "ip": [
+      "geoip:private"
+    ]
+  },
+  {
+    "remarks": "绕过局域网域名",
+    "outboundTag": "direct",
+    "enabled": true,
+    "domain": [
+      "geosite:private"
+    ]
+  },
+  {
+    "remarks": "绕过国内加密 DNS IP（阿里/腾讯 DoH）",
+    "outboundTag": "direct",
+    "enabled": true,
+    "ip": [
+      "223.5.5.5",
+      "223.6.6.6",
+      "1.12.12.12",
+      "120.53.53.53"
+    ]
+  },
+  {
+    "remarks": "Apple 直连（天气/时间/支付/门户检测）",
+    "outboundTag": "direct",
+    "enabled": true,
+    "domain": [
+      "domain:weatherkit.apple.com",
+      "domain:weather-data.apple.com",
+      "domain:weather-map.apple.com",
+      "domain:weather-map2.apple.com",
+      "domain:weather-analytics-events.apple.com",
+      "full:time.apple.com",
+      "full:time-ios.apple.com",
+      "full:time-macos.apple.com",
+      "domain:apple-pay.com",
+      "full:humb.apple.com",
+      "full:pos-device.apple.com",
+      "full:smp-device-content.apple.com",
+      "full:captive.apple.com"
+    ]
+  },
+  {
+    "remarks": "Apple 推送域名（APNs）",
+    "outboundTag": "direct",
+    "enabled": true,
+    "domain": [
+      "domain:push.apple.com",
+      "domain:push-apple.com.akadns.net"
+    ]
+  },
+  {
+    "remarks": "Apple 推送 IP（APNs）",
+    "outboundTag": "direct",
+    "enabled": true,
+    "ip": [
+      "17.249.0.0/16",
+      "17.252.0.0/16",
+      "17.57.144.0/22",
+      "17.188.20.0/23",
+      "17.188.128.0/18",
+      "2620:149:a44::/48",
+      "2403:300:a42::/48",
+      "2403:300:a51::/48",
+      "2a01:b740:a42::/48"
+    ]
+  },
+  {
+    "remarks": "Apple 媒体与其余服务域名",
+    "outboundTag": "proxy",
+    "enabled": true,
+    "domain": [
+      "domain:mzstatic.com",
+      "domain:apple.news",
+      "domain:itunes.com",
+      "domain:icloud.com",
+      "domain:icloud.com.cn",
+      "domain:icloud-content.com",
+      "domain:apple-cloudkit.com",
+      "domain:apple-livephotoskit.com",
+      "domain:apzones.com",
+      "domain:me.com",
+      "domain:cdn-apple.com",
+      "domain:apple-dns.net",
+      "full:token.safebrowsing.apple",
+      "full:app-site-association.networking.apple",
+      "domain:apple.com.cn",
+      "full:apple-relay.fastly-edge.com",
+      "full:apple-relay.cloudflare.com",
+      "full:cp4.cloudflare.com",
+      "domain:apple.com"
+    ]
+  },
+  {
+    "remarks": "Apple 自有 IP 段",
+    "outboundTag": "proxy",
+    "enabled": true,
+    "ip": [
+      "17.0.0.0/8",
+      "2403:300::/32",
+      "2620:149::/32",
+      "2a01:b740::/32"
+    ]
+  },
+  {
+    "remarks": "BBC 域名（Shadowrocket 原绑英国节点）",
+    "outboundTag": "proxy",
+    "enabled": true,
+    "domain": [
+      "domain:bbc.co.uk",
+      "domain:bbc.com",
+      "domain:bbci.co.uk",
+      "domain:bbc.net.uk",
+      "domain:bbcmedia.co.uk",
+      "domain:bbcpersian.com",
+      "domain:bbc.in",
+      "domain:bbctvapps.co.uk",
+      "full:bbcps.pdn.tritondigital.com",
+      "regexp:^.*-uk-live\\.akamaized\\.net$",
+      "bbcfmt"
+    ]
+  },
+  {
+    "remarks": "BBC IP 段（Shadowrocket 原绑英国节点）",
+    "outboundTag": "proxy",
+    "enabled": true,
+    "ip": [
+      "212.58.224.0/19"
+    ]
+  },
+  {
+    "remarks": "Google / Gemini / YouTube",
+    "outboundTag": "proxy",
+    "enabled": true,
+    "domain": [
+      "domain:gemini.google.com",
+      "domain:aistudio.google.com",
+      "domain:notebooklm.google.com",
+      "domain:proactivebackend-pa.googleapis.com",
+      "domain:generativelanguage.googleapis.com",
+      "domain:firebasevertexai.googleapis.com",
+      "domain:aiplatform.googleapis.com",
+      "domain:gmail.com",
+      "domain:googlevideo.com",
+      "domain:youtube.com",
+      "domain:ytimg.com",
+      "domain:youtu.be",
+      "domain:widevine.com",
+      "domain:googlephotos.com",
+      "domain:ggpht.com",
+      "domain:firebaseio.com",
+      "domain:kaggle.com",
+      "domain:tensorflow.org",
+      "domain:appspot.com",
+      "domain:recaptcha.net",
+      "domain:android.com",
+      "domain:gvt1.com",
+      "domain:google.com",
+      "domain:google.com.hk",
+      "domain:googleapis.com",
+      "domain:gstatic.com",
+      "domain:googleusercontent.com",
+      "domain:1e100.net",
+      "geosite:google",
+      "geosite:youtube"
+    ]
+  },
+  {
+    "remarks": "国产 AI 大模型直连（DeepSeek 等）",
+    "outboundTag": "direct",
+    "enabled": true,
+    "domain": [
+      "domain:deepseek.com",
+      "domain:kimi.com",
+      "domain:kimi.ai",
+      "domain:moonshot.cn",
+      "domain:qianwen.com",
+      "domain:qianwenai.com",
+      "domain:tongyi.com",
+      "domain:qwen.ai",
+      "domain:qwenlm.ai",
+      "domain:tongyi.aliyun.com",
+      "domain:dashscope.aliyuncs.com",
+      "domain:doubao.com",
+      "domain:coze.cn",
+      "domain:volces.com",
+      "domain:volcengine.com",
+      "domain:jimeng.jianying.com",
+      "domain:zhipuai.cn",
+      "domain:bigmodel.cn",
+      "domain:chatglm.cn",
+      "domain:minimaxi.com",
+      "domain:hailuoai.com",
+      "domain:yuanbao.tencent.com",
+      "domain:hunyuan.tencent.com",
+      "domain:yiyan.baidu.com",
+      "domain:qianfan.baidubce.com",
+      "domain:xinghuo.xfyun.cn",
+      "domain:stepfun.com",
+      "domain:yuewen.cn",
+      "domain:siliconflow.cn",
+      "domain:baichuan-ai.com",
+      "domain:lingyiwanwu.com",
+      "domain:metaso.cn",
+      "domain:tiangong.cn",
+      "domain:sensetime.com",
+      "domain:klingai.kuaishou.com"
+    ]
+  },
+  {
+    "remarks": "海外 AI 服务",
+    "outboundTag": "proxy",
+    "enabled": true,
+    "domain": [
+      "domain:openai.com",
+      "domain:chatgpt.com",
+      "domain:chat.com",
+      "domain:sora.com",
+      "domain:oaistatic.com",
+      "domain:oaiusercontent.com",
+      "domain:openaiapi-site.azureedge.net",
+      "domain:openaicom.imgix.net",
+      "domain:openai.azure.com",
+      "domain:services.ai.azure.com",
+      "domain:cognitiveservices.azure.com",
+      "domain:chatgpt.livekit.cloud",
+      "domain:arkoselabs.com",
+      "domain:persona.org",
+      "domain:featuregates.org",
+      "domain:identrust.com",
+      "domain:anthropic.com",
+      "domain:claude.ai",
+      "domain:claude.com",
+      "domain:claudeusercontent.com",
+      "domain:perplexity.ai",
+      "domain:pplx.ai",
+      "domain:x.ai",
+      "domain:grok.com",
+      "domain:meta.ai",
+      "domain:muse.ai",
+      "domain:ai.meta.com",
+      "domain:developer.meta.com",
+      "domain:mistral.ai",
+      "domain:groq.com",
+      "domain:openrouter.ai",
+      "domain:cursor.com",
+      "domain:cursor.sh",
+      "domain:cursor-cdn.com",
+      "domain:cursorapi.com",
+      "domain:cursorvm.com",
+      "domain:windsurf.com",
+      "domain:codeium.com",
+      "domain:codeiumdata.com",
+      "domain:copilot.microsoft.com",
+      "domain:edgeservices.bing.com",
+      "domain:sydney.bing.com",
+      "domain:githubcopilot.com",
+      "domain:midjourney.com",
+      "domain:stability.ai",
+      "domain:huggingface.co",
+      "domain:hf.co",
+      "domain:poe.com",
+      "domain:jasper.ai",
+      "domain:civitai.com"
+    ]
+  },
+  {
+    "remarks": "TikTok & Lemon8（Shadowrocket 原绑 TIKTOK 组）",
+    "outboundTag": "proxy",
+    "enabled": true,
+    "domain": [
+      "domain:tiktok.com",
+      "domain:tiktokv.com",
+      "domain:tiktokcdn.com",
+      "domain:tiktokw.us",
+      "domain:ttdns2.com",
+      "domain:tiktokcdn-us.com",
+      "domain:tiktokd.net",
+      "domain:tiktokd.org",
+      "domain:tiktokmusic.app",
+      "domain:tiktokv.us",
+      "domain:ttwebview.com",
+      "domain:lemon8.app",
+      "domain:lemon8-app.com",
+      "domain:tik-tokapi.com",
+      "domain:byteoversea.com",
+      "domain:ibytedtos.com",
+      "domain:ibyteimg.com",
+      "domain:ipstatp.com",
+      "domain:muscdn.com",
+      "domain:musical.ly",
+      "domain:sgpstatp.com",
+      "domain:isnssdk.com",
+      "domain:pitaya-clientai.com",
+      "domain:bytegecko-i18n.com",
+      "domain:byteintlapi.com",
+      "domain:capcut.com",
+      "domain:lv-overseas.com",
+      "full:p16-tiktokcdn-com.akamaized.net",
+      "full:p19-tiktokcdn-com.akamaized.net",
+      "full:lf16-effectcdn.byteeffecttos-g.com"
+    ]
+  },
+  {
+    "remarks": "X / Twitter & Grok 域名（Shadowrocket 原绑 TWITTER 组）",
+    "outboundTag": "proxy",
+    "enabled": true,
+    "domain": [
+      "domain:x.com",
+      "domain:twitter.com",
+      "domain:t.co",
+      "domain:twimg.com",
+      "domain:twimg.co",
+      "domain:twttr.com",
+      "domain:twttr.net",
+      "domain:twtrdns.net",
+      "domain:x.ai",
+      "domain:grok.com",
+      "domain:tweetdeck.com",
+      "domain:twitterstat.us",
+      "domain:twitter.jp",
+      "domain:twittercommunity.com",
+      "domain:twitterinc.com",
+      "domain:twitter.biz",
+      "domain:ads-twitter.com",
+      "domain:cms-twdigitalassets.com",
+      "domain:periscope.tv",
+      "domain:pscp.tv"
+    ]
+  },
+  {
+    "remarks": "X / Twitter IP 段（AS13414）",
+    "outboundTag": "proxy",
+    "enabled": true,
+    "ip": [
+      "104.244.40.0/21",
+      "64.63.0.0/18",
+      "199.96.56.0/21",
+      "192.133.76.0/22",
+      "199.16.156.0/22",
+      "199.59.148.0/22",
+      "202.160.128.0/22"
+    ]
+  },
+  {
+    "remarks": "小红书 / RedNote（Shadowrocket 原绑香港节点，可按需改出站）",
+    "outboundTag": "proxy",
+    "enabled": true,
+    "domain": [
+      "domain:xiaohongshu.com",
+      "domain:xiaohongshu.cn",
+      "domain:xiaohongshu.net",
+      "domain:xiaohongshu.com.cn",
+      "domain:xiaohongshu.net.cn",
+      "domain:rednote.com",
+      "domain:xhscdn.com",
+      "domain:xhscdn.net",
+      "domain:xhscdn.cn",
+      "domain:xhslink.com",
+      "domain:xhslink.cn",
+      "domain:xhs.link",
+      "domain:xhsurl.com",
+      "domain:xhsurl.cn",
+      "domain:xhsdns.com",
+      "domain:xhsdns.net",
+      "domain:xhssys.com",
+      "domain:xhssys.cn",
+      "domain:xhssys.net",
+      "domain:xhsos.com",
+      "domain:redbascket.com"
+    ]
+  },
+  {
+    "remarks": "常用直连服务（微信、网易燕云十六声、SteamCN）",
+    "outboundTag": "direct",
+    "enabled": true,
+    "domain": [
+      "domain:wechat.com",
+      "domain:weixin.com",
+      "domain:servicewechat.com",
+      "domain:wechatpay.cn",
+      "domain:qpic.cn",
+      "domain:qlogo.cn",
+      "domain:yuntiancloud.com",
+      "domain:163.com",
+      "domain:netease.com",
+      "domain:163yun.com",
+      "geosite:steam@cn",
+      "geosite:category-games@cn"
+    ]
+  },
+  {
+    "remarks": "海外常用服务（微软/GitHub/流媒体/社交/购物/游戏）",
+    "outboundTag": "proxy",
+    "enabled": true,
+    "domain": [
+      "geosite:microsoft",
+      "geosite:github",
+      "geosite:netflix",
+      "geosite:disney",
+      "geosite:hbo",
+      "geosite:spotify",
+      "geosite:telegram",
+      "geosite:facebook",
+      "geosite:paypal",
+      "geosite:amazon",
+      "geosite:sony",
+      "geosite:nintendo",
+      "geosite:epicgames",
+      "geosite:steam",
+      "geosite:category-games"
+    ]
+  },
+  {
+    "remarks": "境外兜底域名（置于国内规则之前）",
+    "outboundTag": "proxy",
+    "enabled": true,
+    "domain": [
+      "geosite:geolocation-!cn"
+    ]
+  },
+  {
+    "remarks": "国内直连域名（含 gov.cn / edu.cn / ac.cn 与 geosite:cn）",
+    "outboundTag": "direct",
+    "enabled": true,
+    "domain": [
+      "domain:gov.cn",
+      "domain:edu.cn",
+      "domain:ac.cn",
+      "geosite:cn"
+    ]
+  },
+  {
+    "remarks": "国内直连 IP",
+    "outboundTag": "direct",
+    "enabled": true,
+    "ip": [
+      "geoip:cn"
+    ]
+  }
+]
