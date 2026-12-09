@@ -236,7 +236,7 @@ def build_rules() -> list[dict]:
     # 8. Rednote / 小红书 (Shadowrocket: 香港节点; toggle or re-tag as needed)
     rules.append(make_rule("小红书 / RedNote（Shadowrocket 原绑香港节点，可按需改出站）", "proxy", domain=rednote_d))
 
-    # 9. Direct services placed ahead of overseas game/global rules (WeChat, NetEase Where Winds Meet, SteamCN)
+    # 9. Direct services placed ahead of overseas game/global rules (WeChat, NetEase Where Winds Meet)
     direct_services = [
         "domain:wechat.com",
         "domain:weixin.com",
@@ -245,10 +245,8 @@ def build_rules() -> list[dict]:
         "domain:qpic.cn",
         "domain:qlogo.cn",
         *inline["direct_domains_pre_global"],
-        "geosite:steam@cn",
-        "geosite:category-games@cn",
     ]
-    rules.append(make_rule("常用直连服务（微信、网易燕云十六声、SteamCN）", "direct", domain=direct_services))
+    rules.append(make_rule("常用直连服务（微信、网易燕云十六声）", "direct", domain=direct_services))
 
     # 10. Overseas services (Microsoft, GitHub, Streaming, Telegram, Social, Shopping, Games)
     overseas_services = [
