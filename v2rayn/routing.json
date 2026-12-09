@@ -384,7 +384,7 @@
     ]
   },
   {
-    "remarks": "常用直连服务（微信、网易燕云十六声、SteamCN）",
+    "remarks": "常用直连服务（微信、网易燕云十六声）",
     "outboundTag": "direct",
     "enabled": true,
     "domain": [
@@ -397,9 +397,7 @@
       "domain:yuntiancloud.com",
       "domain:163.com",
       "domain:netease.com",
-      "domain:163yun.com",
-      "geosite:steam@cn",
-      "geosite:category-games@cn"
+      "domain:163yun.com"
     ]
   },
   {
