@@ -18,6 +18,8 @@
 | `Tiktok` | 自定义规则集 | TikTok Global、Lemon8、CapCut 及海外字节系域名（`TIKTOK`） |
 | `twitter` | 自定义规则集 | X / Twitter、xAI / Grok 域名与 AS13414 IP 段（`TWITTER`） |
 | `Rednote` | 自定义规则集 | 小红书 / RedNote 主站、CDN、短链与系统域名（`香港节点`） |
+| `v2rayn/routing.json` | v2rayN 路由规则 | 自动生成的 v2rayN 自定义路由 JSON（兼容 Xray-core 与 sing-box，可直接 URL 导入） |
+| `scripts/build_v2rayn.py` | 转换脚本 | 从 11 个自定义规则集与 `greatgoose.conf` 生成并校验 `v2rayn/routing.json` |
 
 > 原独立实验配置 `greatgoose1.conf` 中的 DNS 防护项已合并入 `greatgoose.conf` 并移除重复文件。
 
@@ -104,8 +106,21 @@
 
 ## 5. 使用与安全说明
 
-- **配置导入**：在 Shadowrocket 中通过以下链接下载/更新配置：
+### 5.1 Shadowrocket 导入
+- 在 Shadowrocket 中通过以下链接下载/更新配置：
   ```text
   https://raw.githubusercontent.com/kfforfun/privitelists/main/greatgoose.conf
   ```
 - **MITM 说明**：`[MITM]` 仅启用 `enable = true` 与 `h2 = true` 以配合外部 MITM 模块使用；HTTPS 解密证书请在 Shadowrocket 客户端内单独生成并信任，**严禁将 `ca-p12` 私钥或 `ca-passphrase` 口令提交到本仓库**。
+
+### 5.2 v2rayN 导入（Xray-core / sing-box 双内核兼容）
+- 仓库提供由 `scripts/build_v2rayn.py` 自动生成的 v2rayN 路由规则文件 `v2rayn/routing.json`（与 11 个自定义规则集及 `greatgoose.conf` 同步，通用规则复用本地 `geosite` / `geoip`）：
+  ```text
+  https://raw.githubusercontent.com/kfforfun/privitelists/main/v2rayn/routing.json
+  ```
+- **导入步骤**：
+  1. 打开 v2rayN → **设置 → 路由设置** → 点击 **添加**（例如命名为 `greatgoose`），**域名策略** 设为 `IPIfNonMatch`。
+  2. 点击 **导入规则 → 从 URL 导入规则**，填入上方链接（或复制文件内容后选「从剪贴板导入规则」）。
+  3. 选中 `greatgoose` 点击 **设为活动路由** → 确认，主界面底部路由切换为 `greatgoose` 即可生效。
+  4. 如修改了仓库中的规则集或 `greatgoose.conf`，运行 `python3 scripts/build_v2rayn.py` 即可重新生成 `v2rayn/routing.json`（`--check` 可校验是否同步）。
+  5. 提示：`BBC`、`Tiktok`、`twitter`、`Rednote` 在 v2rayN 中默认指向 `proxy`，如需绑定特定地区节点/策略组，可在导入后的规则列表中直接修改对应条目的出站标签。
