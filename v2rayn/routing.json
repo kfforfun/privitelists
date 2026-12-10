@@ -394,10 +394,10 @@
       "domain:wechatpay.cn",
       "domain:qpic.cn",
       "domain:qlogo.cn",
-      "domain:yuntiancloud.com",
       "domain:163.com",
-      "domain:netease.com",
-      "domain:163yun.com"
+      "domain:163yun.com",
+      "domain:yuntiancloud.com",
+      "domain:netease.com"
     ]
   },
   {
