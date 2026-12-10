@@ -31,7 +31,8 @@
 
 | 参数 | 配置值 | 作用说明 |
 | --- | --- | --- |
-| `direct-dns-server` | `https://223.5.5.5/dns-query,https://1.12.12.12/dns-query` | 直连域名使用阿里/腾讯 IP 形式加密 DoH，避免引导解析触发明文 DNS |
+| `always-real-ip` | `*.lan,*.local,*.yuntiancloud.com,*.163.com,*.netease.com,*.163yun.com` | 局域网与网易燕云十六声域名始终返回真实 IP（不走 Fake-IP） |
+| `direct-dns-server` | `https://223.5.5.5/dns-query,https://223.6.6.6/dns-query` | 直连域名使用阿里双线 IP 形式加密 DoH，避免引导解析触发明文 DNS |
 | `proxy-dns-server` | `https://223.5.5.5/dns-query,https://1.12.12.12/dns-query` | 代理节点服务器域名解析使用国内 IP 形式加密 DoH |
 | `dns-server` | `https://8.8.8.8/dns-query#proxy` | 客户端覆写 DNS 经代理节点转发至 Google DoH |
 | `fallback-dns-server` | `https://1.1.1.1/dns-query#proxy` | 主 DNS 异常时经代理节点回退至 Cloudflare DoH |
@@ -50,7 +51,7 @@
 
 `greatgoose.conf` 中 `[Rule]` 自上而下按顺序匹配：
 
-1. **局域网直连（置顶）**：SynlenceRule `Lan` + `LocalLan` → `DIRECT`，避免内网设备、路由器、`.local` / mDNS 与私有 IP 段被误代理或触发远程解析。
+1. **网易燕云十六声 & 局域网直连（置顶）**：`163.com`、`163yun.com`、`yuntiancloud.com`、`netease.com` 与 SynlenceRule `Lan` + `LocalLan` → `DIRECT`，确保游戏与内网设备、路由器、`.local` / mDNS 及私有 IP 段优先直连且返回真实 IP。
 2. **Apple 三段式精细分流**：
    - `appledirect` → `DIRECT`（天气、时间同步、支付、Captive Portal 检测）
    - `applepush` → `DIRECT`（纯 APNs 推送域名与推送专用 IP 段）
@@ -58,7 +59,7 @@
 3. **专项服务分流**：
    - 媒体与地区服务：`BBC`（`英国节点`）、`Tiktok`（`TIKTOK`）、`twitter`（`TWITTER`）、`Rednote`（`香港节点`）、`Telegram`（`香港节点`）
    - Google & AI：`Gemini` → `google-full` → `Google` / `YouTube`（`PROXY`）；`aidirect`（国产大模型 `DIRECT`）→ `AI`（海外 AI `PROXY`）
-   - 常用直连服务：`WeChat`、网易燕云十六声（`yuntiancloud.com` / `163.com` / `netease.com` / `163yun.com`）（`DIRECT`）
+   - 常用直连服务：`WeChat`（`DIRECT`）
    - 常用代理服务：`Microsoft`、`GitHub`、`Netflix`、`Disney`、`HBO`、`Spotify`、`Facebook`、`PayPal`、`Amazon`、`SteamCN`、`Sony`、`Nintendo`、`Epic`、`Steam`、`Game`（`PROXY`）
 4. **境外兜底（置于国内与 GEOIP 之前）**：SynlenceRule `Global` → `PROXY`，让常见境外域名在命中 `GEOIP,CN` 前直接走代理，减少未知域名触发本地 DNS 解析。
 5. **国内直连（轻量化日更源 + 高确定性境内后缀 + 日更中国 IPv4/IPv6）**：
