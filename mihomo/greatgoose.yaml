@@ -55,6 +55,7 @@ dns:
     - "time.*.apple.com"
     - "ntp.*.com"
     - "+.yuntiancloud.com"
+    - "+.yysls.cn"
     - "+.163.com"
     - "+.netease.com"
     - "+.163yun.com"
@@ -63,26 +64,25 @@ dns:
     - "+.psbc.com"
   default-nameserver:
     - 223.5.5.5
+    - 119.29.29.29
     - 223.6.6.6
-    - 1.12.12.12
   proxy-server-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
     - https://223.5.5.5/dns-query
     - https://1.12.12.12/dns-query
   direct-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
     - https://223.5.5.5/dns-query
     - https://223.6.6.6/dns-query
   nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
     - https://223.5.5.5/dns-query
     - https://223.6.6.6/dns-query
-  fallback:
-    - https://8.8.8.8/dns-query
-    - https://1.1.1.1/dns-query
-  fallback-filter:
-    geoip: true
-    geoip-code: CN
-    ipcidr:
-      - 240.0.0.0/4
-      - 0.0.0.0/32
+  # fake-ip 模式下代理域名由远端节点解析，不配置直连 8.8.8.8/1.1.1.1 fallback 以免国内被墙导致 5 秒超时
+  fallback: []
 
 # 如需手动添加单个自建节点，可写在此处（留空数组即可，保持 ClashFmt 识别兼容）
 proxies: []
@@ -508,6 +508,7 @@ rules:
   # 如需阻断全部 QUIC（UDP 443，注意可能影响部分支持 HTTP/3 的国内站），取消下行注释：
   # - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
   # --- 网易燕云十六声（直连置顶） ---
+  - DOMAIN-SUFFIX,yysls.cn,DIRECT
   - DOMAIN-SUFFIX,163.com,DIRECT
   - DOMAIN-SUFFIX,163yun.com,DIRECT
   - DOMAIN-SUFFIX,yuntiancloud.com,DIRECT
