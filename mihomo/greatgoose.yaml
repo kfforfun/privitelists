@@ -1,0 +1,802 @@
+# ============================================================================
+# greatgoose.yaml — 独立 Mihomo (Clash.Meta) 配置（适用于 v2rayN Custom [mihomo]）
+# ============================================================================
+# 说明：
+# 1. 本配置完全独立于仓库根目录的 Shadowrocket 配置（greatgoose.conf 及各规则集），
+#    已将全部自定义规则复制内联至本文件，后续任意修改互不影响。
+# 2. 使用前请仅修改下方 proxy-providers -> my_airport -> url 为你自己的机场订阅链接。
+#    （请勿将包含个人真实订阅密钥的文件提交到公开仓库！）
+# 3. 导入 v2rayN 方法：
+#    顶部「配置文件 → 添加自定义配置」→ 浏览选择本地修改后的本文件 → 核心类型选 mihomo →
+#    保存并设为活动服务器；启动后在底部「当前代理」标签页即可按服务自选节点分流。
+# ============================================================================
+
+mixed-port: 10808
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: true
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: strict
+global-client-fingerprint: chrome
+external-controller: 127.0.0.1:9090
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - "Mijia Cloud"
+    - "+.push.apple.com"
+
+dns:
+  enable: true
+  ipv6: true
+  listen: 127.0.0.1:1053
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "+.lan"
+    - "+.local"
+    - "localhost.ptlogin2.qq.com"
+    - "captive.apple.com"
+    - "time.*.com"
+    - "time.*.gov"
+    - "time.*.apple.com"
+    - "ntp.*.com"
+    - "+.yuntiancloud.com"
+    - "+.163.com"
+    - "+.netease.com"
+    - "+.163yun.com"
+    - "+.ccb.com"
+    - "+.abchina.com.cn"
+    - "+.psbc.com"
+  default-nameserver:
+    - 223.5.5.5
+    - 223.6.6.6
+    - 1.12.12.12
+  proxy-server-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
+  direct-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://223.6.6.6/dns-query
+  nameserver:
+    - https://223.5.5.5/dns-query
+    - https://223.6.6.6/dns-query
+  fallback:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+      - 0.0.0.0/32
+
+# 如需手动添加单个自建节点，可写在此处（留空数组即可，保持 ClashFmt 识别兼容）
+proxies: []
+
+proxy-providers:
+  # 【必填】将下方 url 替换为你自己的机场订阅链接（支持 Clash/Mihomo 订阅）
+  my_airport:
+    type: http
+    url: "https://请替换为你的机场订阅链接"
+    path: ./providers/my_airport.yaml
+    interval: 3600
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 600
+      timeout: 5000
+    header:
+      User-Agent:
+        - "clash.meta"
+
+  # 如需同时聚合第二个机场，取消下方注释并在各 proxy-groups 的 use: 列表中追加 airport2：
+  # airport2:
+  #   type: http
+  #   url: "https://请替换为第二个机场订阅链接"
+  #   path: ./providers/airport2.yaml
+  #   interval: 3600
+  #   health-check:
+  #     enable: true
+  #     url: http://www.gstatic.com/generate_204
+  #     interval: 600
+  #     timeout: 5000
+  #   header:
+  #     User-Agent:
+  #       - "clash.meta"
+
+proxy-groups:
+  # --- 总代理出口（既可选地区自动测速组，也可直接点选任意单个节点） ---
+  - name: PROXY
+    type: select
+    proxies:
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 新加坡节点
+      - 加拿大节点
+      - 美国节点
+      - 英国节点
+      - DIRECT
+    use:
+      - my_airport
+
+  # --- 分服务策略组（在 v2rayN「当前代理」面板按服务自由切换） ---
+  - name: NETFLIX
+    type: select
+    proxies:
+      - PROXY
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 新加坡节点
+      - 美国节点
+
+  - name: TIKTOK
+    type: select
+    proxies:
+      - PROXY
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 新加坡节点
+      - 美国节点
+
+  - name: TWITTER
+    type: select
+    proxies:
+      - PROXY
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 新加坡节点
+      - 美国节点
+
+  - name: BBC
+    type: select
+    proxies:
+      - 英国节点
+      - PROXY
+      - 美国节点
+      - 香港节点
+
+  - name: AI
+    type: select
+    proxies:
+      - PROXY
+      - 美国节点
+      - 日本节点
+      - 新加坡节点
+      - 台湾节点
+      - 英国节点
+
+  - name: 小红书
+    type: select
+    proxies:
+      - 香港节点
+      - DIRECT
+      - PROXY
+      - 台湾节点
+      - 新加坡节点
+
+  - name: Telegram
+    type: select
+    proxies:
+      - 香港节点
+      - PROXY
+      - 新加坡节点
+      - 日本节点
+      - 美国节点
+
+  - name: PAYPAL
+    type: select
+    proxies:
+      - PROXY
+      - DIRECT
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 新加坡节点
+      - 美国节点
+
+  - name: AMAZON
+    type: select
+    proxies:
+      - PROXY
+      - DIRECT
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 新加坡节点
+      - 美国节点
+
+  - name: 游戏平台
+    type: select
+    proxies:
+      - PROXY
+      - DIRECT
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 新加坡节点
+      - 美国节点
+
+  # --- 地区自动测速组（url-test，与你的标准线路正则规则一致） ---
+  - name: 香港节点
+    type: url-test
+    use:
+      - my_airport
+    filter: "HK|香港标准"
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 50
+    timeout: 5000
+
+  - name: 台湾节点
+    type: url-test
+    use:
+      - my_airport
+    filter: "TW|TWN|Taiwan|Taipei|taiwan|台湾标准"
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 50
+    timeout: 5000
+
+  - name: 日本节点
+    type: url-test
+    use:
+      - my_airport
+    filter: "JP|Japan|japan|Tokyo|日本标准"
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 50
+    timeout: 5000
+
+  - name: 新加坡节点
+    type: url-test
+    use:
+      - my_airport
+    filter: "SG|Sing|sing|新加坡标准"
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 50
+    timeout: 5000
+
+  - name: 加拿大节点
+    type: url-test
+    use:
+      - my_airport
+    filter: "加拿大"
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 50
+    timeout: 5000
+
+  - name: 美国节点
+    type: url-test
+    use:
+      - my_airport
+    filter: "US|USA|America|america|United States|美国标准"
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 50
+    timeout: 5000
+
+  - name: 英国节点
+    type: url-test
+    use:
+      - my_airport
+    filter: "UK|英国"
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 100
+    timeout: 5000
+
+rule-providers:
+  Lan:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Lan/Lan.yaml
+    path: ./rules/synlence/Lan.yaml
+    interval: 86400
+  LocalLan:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/LocalLan/LocalLan.yaml
+    path: ./rules/synlence/LocalLan.yaml
+    interval: 86400
+  Google:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Google/Google.yaml
+    path: ./rules/synlence/Google.yaml
+    interval: 86400
+  YouTube:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/YouTube/YouTube.yaml
+    path: ./rules/synlence/YouTube.yaml
+    interval: 86400
+  Microsoft:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Microsoft/Microsoft.yaml
+    path: ./rules/synlence/Microsoft.yaml
+    interval: 86400
+  WeChat:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/WeChat/WeChat.yaml
+    path: ./rules/synlence/WeChat.yaml
+    interval: 86400
+  GitHub:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/GitHub/GitHub.yaml
+    path: ./rules/synlence/GitHub.yaml
+    interval: 86400
+  Netflix:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Netflix/Netflix.yaml
+    path: ./rules/synlence/Netflix.yaml
+    interval: 86400
+  Disney:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Disney/Disney.yaml
+    path: ./rules/synlence/Disney.yaml
+    interval: 86400
+  HBO:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/HBO/HBO.yaml
+    path: ./rules/synlence/HBO.yaml
+    interval: 86400
+  Spotify:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Spotify/Spotify.yaml
+    path: ./rules/synlence/Spotify.yaml
+    interval: 86400
+  Telegram:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Telegram/Telegram.yaml
+    path: ./rules/synlence/Telegram.yaml
+    interval: 86400
+  Facebook:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Facebook/Facebook.yaml
+    path: ./rules/synlence/Facebook.yaml
+    interval: 86400
+  PayPal:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/PayPal/PayPal.yaml
+    path: ./rules/synlence/PayPal.yaml
+    interval: 86400
+  Amazon:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Amazon/Amazon.yaml
+    path: ./rules/synlence/Amazon.yaml
+    interval: 86400
+  SteamCN:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/SteamCN/SteamCN.yaml
+    path: ./rules/synlence/SteamCN.yaml
+    interval: 86400
+  Sony:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Sony/Sony.yaml
+    path: ./rules/synlence/Sony.yaml
+    interval: 86400
+  Nintendo:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Nintendo/Nintendo.yaml
+    path: ./rules/synlence/Nintendo.yaml
+    interval: 86400
+  Epic:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Epic/Epic.yaml
+    path: ./rules/synlence/Epic.yaml
+    interval: 86400
+  Steam:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Steam/Steam.yaml
+    path: ./rules/synlence/Steam.yaml
+    interval: 86400
+  Game:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Game/Game.yaml
+    path: ./rules/synlence/Game.yaml
+    interval: 86400
+  Global:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Global/Global.yaml
+    path: ./rules/synlence/Global.yaml
+    interval: 86400
+  domestic:
+    type: http
+    behavior: classical
+    format: text
+    url: https://ruleset.skk.moe/Clash/non_ip/domestic.txt
+    path: ./rules/skk/domestic.txt
+    interval: 86400
+  domestic_cdn:
+    type: http
+    behavior: classical
+    format: text
+    url: https://ruleset.skk.moe/Clash/non_ip/domestic_cdn.txt
+    path: ./rules/skk/domestic_cdn.txt
+    interval: 86400
+  china_ip:
+    type: http
+    behavior: ipcidr
+    format: text
+    url: https://ruleset.skk.moe/Clash/ip/china_ip.txt
+    path: ./rules/skk/china_ip.txt
+    interval: 86400
+  china_ip_ipv6:
+    type: http
+    behavior: ipcidr
+    format: text
+    url: https://ruleset.skk.moe/Clash/ip/china_ip_ipv6.txt
+    path: ./rules/skk/china_ip_ipv6.txt
+    interval: 86400
+
+rules:
+  # 如需阻断全部 QUIC（UDP 443，注意可能影响部分支持 HTTP/3 的国内站），取消下行注释：
+  # - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+  # --- 网易燕云十六声（直连置顶） ---
+  - DOMAIN-SUFFIX,163.com,DIRECT
+  - DOMAIN-SUFFIX,163yun.com,DIRECT
+  - DOMAIN-SUFFIX,yuntiancloud.com,DIRECT
+  - DOMAIN-SUFFIX,netease.com,DIRECT
+  # --- 局域网直连 ---
+  - RULE-SET,Lan,DIRECT
+  - RULE-SET,LocalLan,DIRECT
+  # --- Apple 直连（天气/时间/支付/门户检测） ---
+  - DOMAIN-SUFFIX,weatherkit.apple.com,DIRECT
+  - DOMAIN-SUFFIX,weather-data.apple.com,DIRECT
+  - DOMAIN-SUFFIX,weather-map.apple.com,DIRECT
+  - DOMAIN-SUFFIX,weather-map2.apple.com,DIRECT
+  - DOMAIN-SUFFIX,weather-analytics-events.apple.com,DIRECT
+  - DOMAIN,time.apple.com,DIRECT
+  - DOMAIN,time-ios.apple.com,DIRECT
+  - DOMAIN,time-macos.apple.com,DIRECT
+  - DOMAIN-SUFFIX,apple-pay.com,DIRECT
+  - DOMAIN,humb.apple.com,DIRECT
+  - DOMAIN,pos-device.apple.com,DIRECT
+  - DOMAIN,smp-device-content.apple.com,DIRECT
+  - DOMAIN,captive.apple.com,DIRECT
+  # --- Apple 推送直连（APNs） ---
+  - DOMAIN-SUFFIX,push.apple.com,DIRECT
+  - DOMAIN-SUFFIX,push-apple.com.akadns.net,DIRECT
+  - IP-CIDR,17.249.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,17.252.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,17.57.144.0/22,DIRECT,no-resolve
+  - IP-CIDR,17.188.20.0/23,DIRECT,no-resolve
+  - IP-CIDR,17.188.128.0/18,DIRECT,no-resolve
+  - IP-CIDR6,2620:149:a44::/48,DIRECT,no-resolve
+  - IP-CIDR6,2403:300:a42::/48,DIRECT,no-resolve
+  - IP-CIDR6,2403:300:a51::/48,DIRECT,no-resolve
+  - IP-CIDR6,2a01:b740:a42::/48,DIRECT,no-resolve
+  # --- Apple 媒体与其余服务（代理） ---
+  - DOMAIN-SUFFIX,mzstatic.com,PROXY
+  - DOMAIN-SUFFIX,apple.news,PROXY
+  - DOMAIN-SUFFIX,itunes.com,PROXY
+  - DOMAIN-SUFFIX,icloud.com,PROXY
+  - DOMAIN-SUFFIX,icloud.com.cn,PROXY
+  - DOMAIN-SUFFIX,icloud-content.com,PROXY
+  - DOMAIN-SUFFIX,apple-cloudkit.com,PROXY
+  - DOMAIN-SUFFIX,apple-livephotoskit.com,PROXY
+  - DOMAIN-SUFFIX,apzones.com,PROXY
+  - DOMAIN-SUFFIX,me.com,PROXY
+  - DOMAIN-SUFFIX,cdn-apple.com,PROXY
+  - DOMAIN-SUFFIX,apple-dns.net,PROXY
+  - DOMAIN,token.safebrowsing.apple,PROXY
+  - DOMAIN,app-site-association.networking.apple,PROXY
+  - DOMAIN-SUFFIX,apple.com.cn,PROXY
+  - DOMAIN,apple-relay.fastly-edge.com,PROXY
+  - DOMAIN,apple-relay.cloudflare.com,PROXY
+  - DOMAIN,cp4.cloudflare.com,PROXY
+  - DOMAIN-SUFFIX,apple.com,PROXY
+  - IP-CIDR,17.0.0.0/8,PROXY,no-resolve
+  - IP-CIDR6,2403:300::/32,PROXY,no-resolve
+  - IP-CIDR6,2620:149::/32,PROXY,no-resolve
+  - IP-CIDR6,2a01:b740::/32,PROXY,no-resolve
+  # --- BBC（默认走英国节点，可在「当前代理」面板自由切换） ---
+  - DOMAIN-SUFFIX,bbc.co.uk,BBC
+  - DOMAIN-SUFFIX,bbc.com,BBC
+  - DOMAIN-SUFFIX,bbci.co.uk,BBC
+  - DOMAIN-SUFFIX,bbc.net.uk,BBC
+  - DOMAIN-SUFFIX,bbcmedia.co.uk,BBC
+  - DOMAIN-SUFFIX,bbcpersian.com,BBC
+  - DOMAIN-SUFFIX,bbc.in,BBC
+  - DOMAIN-SUFFIX,bbctvapps.co.uk,BBC
+  - DOMAIN,bbcps.pdn.tritondigital.com,BBC
+  - DOMAIN-REGEX,^.*-uk-live\.akamaized\.net$,BBC
+  - DOMAIN-KEYWORD,bbcfmt,BBC
+  - IP-CIDR,212.58.224.0/19,BBC,no-resolve
+  # --- Google / Gemini / YouTube ---
+  - DOMAIN-SUFFIX,gemini.google.com,PROXY
+  - DOMAIN-SUFFIX,aistudio.google.com,PROXY
+  - DOMAIN-SUFFIX,notebooklm.google.com,PROXY
+  - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,PROXY
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,PROXY
+  - DOMAIN-SUFFIX,firebasevertexai.googleapis.com,PROXY
+  - DOMAIN-SUFFIX,aiplatform.googleapis.com,PROXY
+  - DOMAIN-SUFFIX,gmail.com,PROXY
+  - DOMAIN-SUFFIX,googlevideo.com,PROXY
+  - DOMAIN-SUFFIX,youtube.com,PROXY
+  - DOMAIN-SUFFIX,ytimg.com,PROXY
+  - DOMAIN-SUFFIX,youtu.be,PROXY
+  - DOMAIN-SUFFIX,widevine.com,PROXY
+  - DOMAIN-SUFFIX,googlephotos.com,PROXY
+  - DOMAIN-SUFFIX,ggpht.com,PROXY
+  - DOMAIN-SUFFIX,firebaseio.com,PROXY
+  - DOMAIN-SUFFIX,kaggle.com,PROXY
+  - DOMAIN-SUFFIX,tensorflow.org,PROXY
+  - DOMAIN-SUFFIX,appspot.com,PROXY
+  - DOMAIN-SUFFIX,recaptcha.net,PROXY
+  - DOMAIN-SUFFIX,android.com,PROXY
+  - DOMAIN-SUFFIX,gvt1.com,PROXY
+  - DOMAIN-SUFFIX,google.com,PROXY
+  - DOMAIN-SUFFIX,google.com.hk,PROXY
+  - DOMAIN-SUFFIX,googleapis.com,PROXY
+  - DOMAIN-SUFFIX,gstatic.com,PROXY
+  - DOMAIN-SUFFIX,googleusercontent.com,PROXY
+  - DOMAIN-SUFFIX,1e100.net,PROXY
+  - RULE-SET,Google,PROXY
+  - RULE-SET,YouTube,PROXY
+  # --- 国产 AI 大模型直连（DeepSeek 等） ---
+  - DOMAIN-SUFFIX,deepseek.com,DIRECT
+  - DOMAIN-SUFFIX,kimi.com,DIRECT
+  - DOMAIN-SUFFIX,kimi.ai,DIRECT
+  - DOMAIN-SUFFIX,moonshot.cn,DIRECT
+  - DOMAIN-SUFFIX,qianwen.com,DIRECT
+  - DOMAIN-SUFFIX,qianwenai.com,DIRECT
+  - DOMAIN-SUFFIX,tongyi.com,DIRECT
+  - DOMAIN-SUFFIX,qwen.ai,DIRECT
+  - DOMAIN-SUFFIX,qwenlm.ai,DIRECT
+  - DOMAIN-SUFFIX,tongyi.aliyun.com,DIRECT
+  - DOMAIN-SUFFIX,dashscope.aliyuncs.com,DIRECT
+  - DOMAIN-SUFFIX,doubao.com,DIRECT
+  - DOMAIN-SUFFIX,coze.cn,DIRECT
+  - DOMAIN-SUFFIX,volces.com,DIRECT
+  - DOMAIN-SUFFIX,volcengine.com,DIRECT
+  - DOMAIN-SUFFIX,jimeng.jianying.com,DIRECT
+  - DOMAIN-SUFFIX,zhipuai.cn,DIRECT
+  - DOMAIN-SUFFIX,bigmodel.cn,DIRECT
+  - DOMAIN-SUFFIX,chatglm.cn,DIRECT
+  - DOMAIN-SUFFIX,minimaxi.com,DIRECT
+  - DOMAIN-SUFFIX,hailuoai.com,DIRECT
+  - DOMAIN-SUFFIX,yuanbao.tencent.com,DIRECT
+  - DOMAIN-SUFFIX,hunyuan.tencent.com,DIRECT
+  - DOMAIN-SUFFIX,yiyan.baidu.com,DIRECT
+  - DOMAIN-SUFFIX,qianfan.baidubce.com,DIRECT
+  - DOMAIN-SUFFIX,xinghuo.xfyun.cn,DIRECT
+  - DOMAIN-SUFFIX,stepfun.com,DIRECT
+  - DOMAIN-SUFFIX,yuewen.cn,DIRECT
+  - DOMAIN-SUFFIX,siliconflow.cn,DIRECT
+  - DOMAIN-SUFFIX,baichuan-ai.com,DIRECT
+  - DOMAIN-SUFFIX,lingyiwanwu.com,DIRECT
+  - DOMAIN-SUFFIX,metaso.cn,DIRECT
+  - DOMAIN-SUFFIX,tiangong.cn,DIRECT
+  - DOMAIN-SUFFIX,sensetime.com,DIRECT
+  - DOMAIN-SUFFIX,klingai.kuaishou.com,DIRECT
+  # --- 海外 AI 服务（默认走 PROXY，可在「当前代理」面板独立切换） ---
+  - DOMAIN-SUFFIX,openai.com,AI
+  - DOMAIN-SUFFIX,chatgpt.com,AI
+  - DOMAIN-SUFFIX,chat.com,AI
+  - DOMAIN-SUFFIX,sora.com,AI
+  - DOMAIN-SUFFIX,oaistatic.com,AI
+  - DOMAIN-SUFFIX,oaiusercontent.com,AI
+  - DOMAIN-SUFFIX,openaiapi-site.azureedge.net,AI
+  - DOMAIN-SUFFIX,openaicom.imgix.net,AI
+  - DOMAIN-SUFFIX,openai.azure.com,AI
+  - DOMAIN-SUFFIX,services.ai.azure.com,AI
+  - DOMAIN-SUFFIX,cognitiveservices.azure.com,AI
+  - DOMAIN-SUFFIX,chatgpt.livekit.cloud,AI
+  - DOMAIN-SUFFIX,arkoselabs.com,AI
+  - DOMAIN-SUFFIX,persona.org,AI
+  - DOMAIN-SUFFIX,featuregates.org,AI
+  - DOMAIN-SUFFIX,identrust.com,AI
+  - DOMAIN-SUFFIX,anthropic.com,AI
+  - DOMAIN-SUFFIX,claude.ai,AI
+  - DOMAIN-SUFFIX,claude.com,AI
+  - DOMAIN-SUFFIX,claudeusercontent.com,AI
+  - DOMAIN-SUFFIX,perplexity.ai,AI
+  - DOMAIN-SUFFIX,pplx.ai,AI
+  - DOMAIN-SUFFIX,x.ai,AI
+  - DOMAIN-SUFFIX,grok.com,AI
+  - DOMAIN-SUFFIX,meta.ai,AI
+  - DOMAIN-SUFFIX,muse.ai,AI
+  - DOMAIN-SUFFIX,ai.meta.com,AI
+  - DOMAIN-SUFFIX,developer.meta.com,AI
+  - DOMAIN-SUFFIX,mistral.ai,AI
+  - DOMAIN-SUFFIX,groq.com,AI
+  - DOMAIN-SUFFIX,openrouter.ai,AI
+  - DOMAIN-SUFFIX,cursor.com,AI
+  - DOMAIN-SUFFIX,cursor.sh,AI
+  - DOMAIN-SUFFIX,cursor-cdn.com,AI
+  - DOMAIN-SUFFIX,cursorapi.com,AI
+  - DOMAIN-SUFFIX,cursorvm.com,AI
+  - DOMAIN-SUFFIX,windsurf.com,AI
+  - DOMAIN-SUFFIX,codeium.com,AI
+  - DOMAIN-SUFFIX,codeiumdata.com,AI
+  - DOMAIN-SUFFIX,copilot.microsoft.com,AI
+  - DOMAIN-SUFFIX,edgeservices.bing.com,AI
+  - DOMAIN-SUFFIX,sydney.bing.com,AI
+  - DOMAIN-SUFFIX,githubcopilot.com,AI
+  - DOMAIN-SUFFIX,midjourney.com,AI
+  - DOMAIN-SUFFIX,stability.ai,AI
+  - DOMAIN-SUFFIX,huggingface.co,AI
+  - DOMAIN-SUFFIX,hf.co,AI
+  - DOMAIN-SUFFIX,poe.com,AI
+  - DOMAIN-SUFFIX,jasper.ai,AI
+  - DOMAIN-SUFFIX,civitai.com,AI
+  # --- TikTok & Lemon8 ---
+  - DOMAIN-SUFFIX,tiktok.com,TIKTOK
+  - DOMAIN-SUFFIX,tiktokv.com,TIKTOK
+  - DOMAIN-SUFFIX,tiktokcdn.com,TIKTOK
+  - DOMAIN-SUFFIX,tiktokw.us,TIKTOK
+  - DOMAIN-SUFFIX,ttdns2.com,TIKTOK
+  - DOMAIN-SUFFIX,tiktokcdn-us.com,TIKTOK
+  - DOMAIN-SUFFIX,tiktokd.net,TIKTOK
+  - DOMAIN-SUFFIX,tiktokd.org,TIKTOK
+  - DOMAIN-SUFFIX,tiktokmusic.app,TIKTOK
+  - DOMAIN-SUFFIX,tiktokv.us,TIKTOK
+  - DOMAIN-SUFFIX,ttwebview.com,TIKTOK
+  - DOMAIN-SUFFIX,lemon8.app,TIKTOK
+  - DOMAIN-SUFFIX,lemon8-app.com,TIKTOK
+  - DOMAIN-SUFFIX,tik-tokapi.com,TIKTOK
+  - DOMAIN-SUFFIX,byteoversea.com,TIKTOK
+  - DOMAIN-SUFFIX,ibytedtos.com,TIKTOK
+  - DOMAIN-SUFFIX,ibyteimg.com,TIKTOK
+  - DOMAIN-SUFFIX,ipstatp.com,TIKTOK
+  - DOMAIN-SUFFIX,muscdn.com,TIKTOK
+  - DOMAIN-SUFFIX,musical.ly,TIKTOK
+  - DOMAIN-SUFFIX,sgpstatp.com,TIKTOK
+  - DOMAIN-SUFFIX,isnssdk.com,TIKTOK
+  - DOMAIN-SUFFIX,pitaya-clientai.com,TIKTOK
+  - DOMAIN-SUFFIX,bytegecko-i18n.com,TIKTOK
+  - DOMAIN-SUFFIX,byteintlapi.com,TIKTOK
+  - DOMAIN-SUFFIX,capcut.com,TIKTOK
+  - DOMAIN-SUFFIX,lv-overseas.com,TIKTOK
+  - DOMAIN,p16-tiktokcdn-com.akamaized.net,TIKTOK
+  - DOMAIN,p19-tiktokcdn-com.akamaized.net,TIKTOK
+  - DOMAIN,lf16-effectcdn.byteeffecttos-g.com,TIKTOK
+  # --- X / Twitter & Grok ---
+  - DOMAIN-SUFFIX,x.com,TWITTER
+  - DOMAIN-SUFFIX,twitter.com,TWITTER
+  - DOMAIN-SUFFIX,t.co,TWITTER
+  - DOMAIN-SUFFIX,twimg.com,TWITTER
+  - DOMAIN-SUFFIX,twimg.co,TWITTER
+  - DOMAIN-SUFFIX,twttr.com,TWITTER
+  - DOMAIN-SUFFIX,twttr.net,TWITTER
+  - DOMAIN-SUFFIX,twtrdns.net,TWITTER
+  - DOMAIN-SUFFIX,x.ai,TWITTER
+  - DOMAIN-SUFFIX,grok.com,TWITTER
+  - DOMAIN-SUFFIX,tweetdeck.com,TWITTER
+  - DOMAIN-SUFFIX,twitterstat.us,TWITTER
+  - DOMAIN-SUFFIX,twitter.jp,TWITTER
+  - DOMAIN-SUFFIX,twittercommunity.com,TWITTER
+  - DOMAIN-SUFFIX,twitterinc.com,TWITTER
+  - DOMAIN-SUFFIX,twitter.biz,TWITTER
+  - DOMAIN-SUFFIX,ads-twitter.com,TWITTER
+  - DOMAIN-SUFFIX,cms-twdigitalassets.com,TWITTER
+  - DOMAIN-SUFFIX,periscope.tv,TWITTER
+  - DOMAIN-SUFFIX,pscp.tv,TWITTER
+  - IP-CIDR,104.244.40.0/21,TWITTER,no-resolve
+  - IP-CIDR,64.63.0.0/18,TWITTER,no-resolve
+  - IP-CIDR,199.96.56.0/21,TWITTER,no-resolve
+  - IP-CIDR,192.133.76.0/22,TWITTER,no-resolve
+  - IP-CIDR,199.16.156.0/22,TWITTER,no-resolve
+  - IP-CIDR,199.59.148.0/22,TWITTER,no-resolve
+  - IP-CIDR,202.160.128.0/22,TWITTER,no-resolve
+  # --- Microsoft ---
+  - RULE-SET,Microsoft,PROXY
+  # --- WeChat（直连） ---
+  - RULE-SET,WeChat,DIRECT
+  # --- 小红书 / RedNote（默认走香港节点，可在「当前代理」面板自由切换） ---
+  - DOMAIN-SUFFIX,xiaohongshu.com,小红书
+  - DOMAIN-SUFFIX,xiaohongshu.cn,小红书
+  - DOMAIN-SUFFIX,xiaohongshu.net,小红书
+  - DOMAIN-SUFFIX,xiaohongshu.com.cn,小红书
+  - DOMAIN-SUFFIX,xiaohongshu.net.cn,小红书
+  - DOMAIN-SUFFIX,rednote.com,小红书
+  - DOMAIN-SUFFIX,xhscdn.com,小红书
+  - DOMAIN-SUFFIX,xhscdn.net,小红书
+  - DOMAIN-SUFFIX,xhscdn.cn,小红书
+  - DOMAIN-SUFFIX,xhslink.com,小红书
+  - DOMAIN-SUFFIX,xhslink.cn,小红书
+  - DOMAIN-SUFFIX,xhs.link,小红书
+  - DOMAIN-SUFFIX,xhsurl.com,小红书
+  - DOMAIN-SUFFIX,xhsurl.cn,小红书
+  - DOMAIN-SUFFIX,xhsdns.com,小红书
+  - DOMAIN-SUFFIX,xhsdns.net,小红书
+  - DOMAIN-SUFFIX,xhssys.com,小红书
+  - DOMAIN-SUFFIX,xhssys.cn,小红书
+  - DOMAIN-SUFFIX,xhssys.net,小红书
+  - DOMAIN-SUFFIX,xhsos.com,小红书
+  - DOMAIN-SUFFIX,redbascket.com,小红书
+  # --- GitHub ---
+  - RULE-SET,GitHub,PROXY
+  # --- 流媒体 ---
+  - RULE-SET,Netflix,NETFLIX
+  - RULE-SET,Disney,PROXY
+  - RULE-SET,HBO,PROXY
+  - RULE-SET,Spotify,PROXY
+  # --- 社交 ---
+  - RULE-SET,Telegram,Telegram
+  - RULE-SET,Facebook,PROXY
+  # --- 支付 / 购物 ---
+  - RULE-SET,PayPal,PAYPAL
+  - RULE-SET,Amazon,AMAZON
+  # --- 游戏平台（含 Steam / SteamCN，默认走 PROXY，可在「游戏平台」面板切换） ---
+  - RULE-SET,SteamCN,游戏平台
+  - RULE-SET,Sony,游戏平台
+  - RULE-SET,Nintendo,游戏平台
+  - RULE-SET,Epic,游戏平台
+  - RULE-SET,Steam,游戏平台
+  - RULE-SET,Game,游戏平台
+  # --- 境外兜底（置于国内规则与 GEOIP 之前） ---
+  - RULE-SET,Global,PROXY
+  # --- 国内直连（轻量化日更源 + 高确定性境内后缀 + 日更中国 IPv4/IPv6） ---
+  - RULE-SET,domestic,DIRECT
+  - RULE-SET,domestic_cdn,DIRECT
+  - DOMAIN-SUFFIX,gov.cn,DIRECT
+  - DOMAIN-SUFFIX,edu.cn,DIRECT
+  - DOMAIN-SUFFIX,ac.cn,DIRECT
+  - RULE-SET,china_ip,DIRECT
+  - RULE-SET,china_ip_ipv6,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
