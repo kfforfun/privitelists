@@ -236,6 +236,21 @@ proxy-groups:
       - 新加坡节点
       - 美国节点
 
+  - name: Path of Exile 2
+    type: select
+    proxies:
+      - 日本节点
+      - 新加坡节点
+      - 香港节点
+      - 台湾节点
+      - 美国节点
+      - 英国节点
+      - 加拿大节点
+      - PROXY
+      - DIRECT
+    use:
+      - my_airport
+
   # --- 地区自动测速组（url-test，与你的标准线路正则规则一致） ---
   - name: 香港节点
     type: url-test
@@ -502,6 +517,21 @@ rules:
   # --- 局域网直连 ---
   - RULE-SET,Lan,DIRECT
   - RULE-SET,LocalLan,DIRECT
+  # --- Path of Exile 2（进程规则接管直连 IP 副本流量 + 官方域名，支持自选临近节点） ---
+  - PROCESS-NAME,PathOfExileSteam.exe,Path of Exile 2
+  - PROCESS-NAME,PathOfExile_x64Steam.exe,Path of Exile 2
+  - PROCESS-NAME,PathOfExile.exe,Path of Exile 2
+  - PROCESS-NAME,PathOfExile_x64.exe,Path of Exile 2
+  - PROCESS-NAME,PathOfExile2.exe,Path of Exile 2
+  - PROCESS-NAME,PathOfExile2_x64.exe,Path of Exile 2
+  - PROCESS-NAME,PathOfExile2Steam.exe,Path of Exile 2
+  - PROCESS-NAME,PathOfExile2_x64Steam.exe,Path of Exile 2
+  - PROCESS-NAME,PathOfExileEGS.exe,Path of Exile 2
+  - PROCESS-NAME,PathOfExile_x64EGS.exe,Path of Exile 2
+  - DOMAIN-SUFFIX,pathofexile.com,Path of Exile 2
+  - DOMAIN-SUFFIX,pathofexile2.com,Path of Exile 2
+  - DOMAIN-SUFFIX,poecdn.com,Path of Exile 2
+  - DOMAIN-SUFFIX,grindinggear.com,Path of Exile 2
   # --- Apple 直连（天气/时间/支付/门户检测） ---
   - DOMAIN-SUFFIX,weatherkit.apple.com,DIRECT
   - DOMAIN-SUFFIX,weather-data.apple.com,DIRECT

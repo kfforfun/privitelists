@@ -22,4 +22,5 @@
    - **地址**：点击「浏览」选择刚改好的本地 `greatgoose.yaml`
    - **核心类型**：选择 **`mihomo`**
    - 点击确认保存。
-4. 在主列表选中该条目并设为活动服务器（确认底部状态栏显示 `[Custom] [mihomo]`），点击底部左侧 **「当前代理」** 标签页，即可按 `PROXY`、`NETFLIX`、`TIKTOK`、`TWITTER`、`BBC`、`AI`、`小红书`、`Telegram`、`PAYPAL`、`AMAZON`、`游戏平台` 及各地区 `url-test` 组自由切换节点。
+4. 在主列表选中该条目并设为活动服务器（确认底部状态栏显示 `[Custom] [mihomo]`），点击底部左侧 **「当前代理」** 标签页，即可按 `PROXY`、`NETFLIX`、`TIKTOK`、`TWITTER`、`BBC`、`AI`、`小红书`、`Telegram`、`PAYPAL`、`AMAZON`、`游戏平台`、`Path of Exile 2` 及各地区 `url-test` 组自由切换节点。
+   - **Path of Exile 2 提示**：该分组同时列出各地区组与全部单节点（建议根据游戏内所选 Gateway 固定选一个低抖动单节点，避免刷图时自动测速切线掉线）；同时需保持 v2rayN 底部 **启用 Tun** 开启，以确保游戏客户端直连 IP 的副本流量被进程规则接管。
