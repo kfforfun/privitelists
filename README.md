@@ -81,7 +81,7 @@
 | --- | ---: | --- | --- |
 | `appledirect` | 13 | `DIRECT` | WeatherKit、时间同步、Apple Pay、`captive.apple.com` |
 | `applepush` | 11 | `DIRECT` | APNs 推送域名 + 5 条 IPv4 / 4 条 IPv6 官方推送段（均带 `no-resolve`） |
-| `Applemedia` | 23 | `PROXY` | App Store、iCloud、Siri AI 中继、`apple.com` 兜底与 Apple IP 段（已无损去除 40 条内部冗余子域及 DigiCert 域） |
+| `Applemedia` | 24 | `PROXY` | App Store、iCloud、Siri AI 中继、`apple.com` 兜底与 Apple IP 段（已无损去除 40 条内部冗余子域及 DigiCert 域） |
 | `BBC` | 12 | `英国节点` | BBC 主域、流媒体、`*-uk-live.akamaized.net` 通配符、`bbcfmt` 关键字及 AS2818 段 `212.58.224.0/19` |
 | `Gemini` | 7 | `PROXY` | Gemini Web UI、AI Studio、NotebookLM 与 Vertex / Generative Language API |
 | `google-full` | 21 | `PROXY` | Google 核心域与媒体/开发域名（已无损去除 22 条内部冗余子域） |
