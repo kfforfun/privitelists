@@ -34,6 +34,7 @@ DOMAIN-SUFFIX,apple.com.cn
 # 官方清单 2026-08-07: https://support.apple.com/en-us/101555
 DOMAIN,apple-relay.fastly-edge.com
 DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.akamaized.net
 DOMAIN,cp4.cloudflare.com
 
 # --- Catch-all（覆盖全部 *.apple.com，含 ls.apple.com、App Store、Apple ID、OCSP、Siri） ---
